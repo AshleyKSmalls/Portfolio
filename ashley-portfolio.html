@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ashley K. Smalls | Digital Media Scholar & Strategist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 50%, #581c87 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="30" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="1"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .credentials {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+            font-weight: 500;
+        }
+
+        .hero .tagline {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.3s both;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.3rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #1e3a8a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .section-intro {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 3rem;
+            max-width: 800px;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .about-main p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .about-sidebar {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #3730a3;
+        }
+
+        .about-sidebar h3 {
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+            font-size: 1.3rem;
+        }
+
+        .about-sidebar ul {
+            list-style: none;
+        }
+
+        .about-sidebar li {
+            padding: 0.6rem 0;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .about-sidebar li strong {
+            color: #1e293b;
+        }
+
+        /* Expertise Section */
+        .expertise {
+            background: #f8fafc;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .expertise-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #3730a3;
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .expertise-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .expertise-card h3 {
+            margin-bottom: 1rem;
+            color: #1e293b;
+            font-size: 1.4rem;
+        }
+
+        .expertise-card p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .expertise-examples {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Work Section */
+        .work-categories {
+            margin-top: 3rem;
+        }
+
+        .category {
+            margin-bottom: 4rem;
+        }
+
+        .category h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #1e293b;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #3730a3;
+            display: inline-block;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .work-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+
+        .work-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #1e3a8a 0%, #581c87 100%);
+            color: white;
+        }
+
+        .work-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .work-card h4 {
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .work-content {
+            padding: 1.5rem;
+        }
+
+        .work-card p {
+            color: #64748b;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .work-metrics {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #3730a3;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        /* Teaching Section */
+        .teaching {
+            background: #f8fafc;
+        }
+
+        .teaching-highlight {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #3730a3;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .teaching-highlight h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .teaching-highlight p {
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .courses-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .course-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 3px solid #3730a3;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .course-item h4 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .course-item p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Publications Section */
+        .publications {
+            background: #f8fafc;
+        }
+
+        .pub-list {
+            margin-top: 2rem;
+        }
+
+        .pub-category {
+            margin-bottom: 3rem;
+        }
+
+        .pub-category h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .pub-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            border-left: 3px solid #3730a3;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .pub-item p {
+            color: #475569;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 50%, #581c87 100%);
+            color: white;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact-intro {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 0.9rem 1.8rem;
+            border: 2px solid white;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            background: white;
+            color: #1e3a8a;
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .credentials {
+                font-size: 1.1rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.1rem;
+            }
+
+            .stats {
+                gap: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 1.4rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Dr. Ashley K. Smalls</h1>
+            <p class="credentials">Assistant Professor | Johnson & Wales University</p>
+            <p class="tagline">Digital communication scholar bridging academic research, teaching innovation, and public engagement</p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">PhD</span>
+                    <span class="stat-label">Penn State University</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Publications & Presentations</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">90K+</span>
+                    <span class="stat-label">Public Engagement</span>
+                </div>
+            </div>
+            
+            <a href="#contact" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About</h2>
+        <div class="about-grid">
+            <div class="about-main">
+                <p>I'm an Assistant Professor of Communication at Johnson & Wales University, where I teach courses in digital media, global media, and composition. My research examines the intersection of Black feminism and pop culture, with particular focus on how Black communities engage with and reshape media fandom.</p>
+                
+                <p>My dissertation, "Blerd Lines: Black Nerds and the Reshaping of Media Fandom," explores how Black nerds navigate and transform fan spaces. This work has been presented at major conferences including the International Communication Association and National Communication Association, and has been published in peer-reviewed journals and edited collections.</p>
+                
+                <p>I believe in practicing what I teach. Beyond the classroom, I maintain an active digital presence with over 90,000 followers across platforms, founded Smalls Social (a digital media consultancy), and have managed social media for major publications including Women's Health, Daily Mail, and NY Daily News. This dual expertise—as both scholar and practitioner—informs my teaching and allows me to prepare students for real-world digital communication careers.</p>
+            </div>
+            
+            <div class="about-sidebar">
+                <h3>At a Glance</h3>
+                <ul>
+                    <li><strong>Position:</strong> Assistant Professor, Johnson & Wales University</li>
+                    <li><strong>Education:</strong> PhD, Penn State University (2023)</li>
+                    <li><strong>Specialization:</strong> Digital Communication, Fandom Studies, Black Feminism</li>
+                    <li><strong>Teaching:</strong> Digital Media, Global Media, Composition</li>
+                    <li><strong>Industry Experience:</strong> Social Media Strategy & Content Creation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Section -->
+    <section class="teaching">
+        <h2>Teaching & Mentorship</h2>
+        <p class="section-intro">I create innovative learning experiences that bridge theory and practice in digital communication.</p>
+        
+        <div class="teaching-highlight">
+            <h3>📰 The Wildcat Word Student Publication</h3>
+            <p>As part of my Writing in Digital Media course, I helped students launch The Wildcat Word, a student-run digital publication. As faculty editor, I guide students through the entire publishing process—from pitching and reporting to editing and digital distribution. This hands-on experience gives students real portfolio pieces and practical skills in digital journalism and content creation.</p>
+        </div>
+
+        <div class="courses-list">
+            <div class="course-item">
+                <h4>Writing in Digital Media</h4>
+                <p>MCOM2450 | Fall 2025</p>
+            </div>
+            <div class="course-item">
+                <h4>Global Media</h4>
+                <p>MCST 4010 | Fall 2023, Fall 2025</p>
+            </div>
+            <div class="course-item">
+                <h4>Media & Popular Culture</h4>
+                <p>MCST 4050 | Fall 2023</p>
+            </div>
+            <div class="course-item">
+                <h4>Honors Seminar: Voice to Power</h4>
+                <p>ENG 2135 | Fall 2024</p>
+            </div>
+            <div class="course-item">
+                <h4>Rhetoric and Composition II</h4>
+                <p>ENG 1021 | Multiple Semesters</p>
+            </div>
+            <div class="course-item">
+                <h4>Communication Skills</h4>
+                <p>ENG 1030 | Multiple Semesters</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research">
+        <h2>Research & Scholarship</h2>
+        <p class="section-intro">My research explores digital fandom, Black feminism, and representation in popular media.</p>
+        
+        <div class="work-grid">
+            <div class="work-card">
+                <div class="work-header">
+                    <span class="work-tag">Dissertation</span>
+                    <h4>Blerd Lines: Black Nerds and the Reshaping of Media Fandom</h4>
+                </div>
+                <div class="work-content">
+                    <p>PhD dissertation examining how Black nerds navigate and transform media fan spaces, challenging traditional narratives about who belongs in fandom communities.</p>
+                    <div class="work-metrics">
+                        <span>🎓 Penn State 2023</span>
+                        <span>📚 Advisor: Dr. Matt McAllister</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="work-card">
+                <div class="work-header">
+                    <span class="work-tag">Conference Paper</span>
+                    <h4>Jujutsu Kaisen: Curses as Human Fears</h4>
+                </div>
+                <div class="work-content">
+                    <p>Presented at ICA 2025 (Denver), analyzing how the anime series uses supernatural curses as metaphors for human anxieties and societal pressures.</p>
+                    <div class="work-metrics">
+                        <span>📍 ICA 2025</span>
+                        <span>🎌 Anime Analysis</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="work-card">
+                <div class="work-header">
+                    <span class="work-tag">Book Chapter</span>
+                    <h4>Bonnie Bennett and the Magic of Fandom</h4>
+                </div>
+                <div class="work-content">
+                    <p>Published chapter examining fan activism around The Vampire Diaries character Bonnie Bennett and issues of Black female representation.</p>
+                    <div class="work-metrics">
+                        <span>📖 McFarland 2023</span>
+                        <span>🧛 Vampire Diaries</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section class="publications">
+        <h2>Selected Publications & Presentations</h2>
+        
+        <div class="pub-list">
+            <div class="pub-category">
+                <h3>Conference Papers</h3>
+                <div class="pub-item">
+                    <p><strong>Smalls, A.</strong> (2025). The Role of Curses in Jujutsu Kaisen: A Reflection of Human Fears and Desires. International Communication Association, Denver, CO.</p>
+                </div>
+                <div class="pub-item">
+                    <p><strong>Smalls, A.</strong> (2024). Black Media Studies: A Catalyst for Change in Mass Communications. Eastern Communication Association, Cambridge, MA.</p>
+                </div>
+                <div class="pub-item">
+                    <p><strong>Smalls, A.</strong> (2023). Blerd Lines: Black Nerds and the Reshaping of Media Fandom. International Communication Association, Toronto, CA.</p>
+                </div>
+                <div class="pub-item">
+                    <p><strong>Smalls, A.</strong> (2022). What Mass Communications can learn from Black Studies. National Communication Association, New Orleans, LA.</p>
+                </div>
+            </div>
+
+            <div class="pub-category">
+                <h3>Book Chapters & Reviews</h3>
+                <div class="pub-item">
+                    <p><strong>Smalls, A.</strong> (2023). Bonnie Bennett and the magic of Fandom. In K. McMahon-Coleman, I.A. Laemmerhirt & N.V. Weber (Eds.), <em>Vampires Fully Alive: The Vampire Diaries as Postmodern Storytelling</em> (pp. 115-128). McFarland.</p>
+                </div>
+                <div class="pub-item">
+                    <p><strong>Smalls, A.</strong> (2021). All New, All Different? A History of Race and the American Superhero. <em>Journal of Graphic Novels and Comics, 12</em>(5), 1149-1151.</p>
+                </div>
+            </div>
+
+            <div class="pub-category">
+                <h3>Public Scholarship</h3>
+                <div class="pub-item">
+                    <p><strong>Smalls, A.</strong> (2021). How Lovecraft Country Uses Afrofuturism to Let Black Women Shine. <em>In Media Res</em>.</p>
+                </div>
+                <div class="pub-item">
+                    <p><strong>Smalls, A.</strong> (2020). Blerd Problems: Making Comic-Cons More Inclusive. <em>In Media Res</em>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Work Section -->
+    <section id="professional">
+        <h2>Professional Experience</h2>
+        <p class="section-intro">Bringing academic insights to real-world digital media strategy and content creation.</p>
+        
+        <div class="work-grid">
+            <div class="work-card">
+                <div class="work-header">
+                    <span class="work-tag">Current</span>
+                    <h4>Founder, Smalls Social</h4>
+                </div>
+                <div class="work-content">
+                    <p>Digital media consultancy providing social media strategy, content creation, and brand development. Clients include Walmart, Target, HBO Max, Marvel, Lexus, Britannica, Women's Health, Bloomberg, and MovieWeb.</p>
+                    <div class="work-metrics">
+                        <span>🎯 Strategic Consulting</span>
+                        <span>🌟 Major Brands</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="work-card">
+                <div class="work-header">
+                    <span class="work-tag">Content Creator</span>
+                    <h4>Digital Media Presence</h4>
+                </div>
+                <div class="work-content">
+                    <p>Built social media presence with 90,000+ followers, 10 million video views, and 8.5 million likes, specializing in pop culture and entertainment media storytelling.</p>
+                    <div class="work-metrics">
+                        <span>👥 90K+ Followers</span>
+                        <span>📹 10M+ Views</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="work-card">
+                <div class="work-header">
+                    <span class="work-tag">2017-2018</span>
+                    <h4>Social Media Manager, NY Daily News</h4>
+                </div>
+                <div class="work-content">
+                    <p>Managed day-to-day operations across Twitter, Facebook, and Instagram, delivering breaking news and driving audience engagement for major metropolitan newspaper.</p>
+                    <div class="work-metrics">
+                        <span>📰 News Media</span>
+                        <span>⚡ Breaking News</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Let's Connect</h2>
+        <p class="section-intro">Open to speaking engagements, consulting opportunities, and academic collaboration.</p>
+        
+        <div class="contact-links">
+            <a href="mailto:AshleySmalls92@gmail.com" class="contact-link">Email</a>
+            <a href="https://www.tiktok.com/@ashleyksmalls" class="contact-link" target="_blank">TikTok</a>
+            <a href="https://www.linkedin.com/in/ashleyksmalls" class="contact-link" target="_blank">LinkedIn</a>
+            <a href="https://medium.com/@ashleyksmalls" class="contact-link" target="_blank">Medium</a>
+        </div>
+    </section>
+</body>
+</html>
